@@ -1,0 +1,33 @@
+table iotdevicedata
+	lineageTag: dac3d8d3-0d3e-4ac6-87e2-c3ddc7c37e11
+	sourceLineageTag: [dbo].[iotdevicedata]
+
+	column device
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 07bd3161-9cb8-4717-b4b9-11dc80f71eef
+		sourceLineageTag: device
+		summarizeBy: none
+		sourceColumn: device
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: adb31d71-f71c-436b-98a0-864fe07fe335
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition iotdevicedata-ba8b7af4-9196-457a-878b-ce22253770f2 = entity
+		mode: directLake
+		source
+			entityName: iotdevicedata
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

@@ -1,0 +1,413 @@
+table Medidas
+	lineageTag: fbdc9c92-a178-43a1-98a6-f33b9669cb89
+	sourceLineageTag: [dbo].[Medidas]
+
+	measure 'E v.1' = SUM(HC_balances[deltaE])/1000000
+		formatString: #,##0.00000 "GWh"
+		displayFolder: Variables
+		lineageTag: 5d6130d7-3221-4316-87e0-5a40e3f8ff66
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = FormatStringDefinition
+
+		changedProperty = DisplayFolder
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Vn v.1' = SUM(HC_balances[deltaVn])/1000
+		formatString: #,##0.00000 "dam3"
+		displayFolder: Variables
+		lineageTag: c103597a-f353-46af-b8b8-e07f7206b394
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = FormatStringDefinition
+
+		changedProperty = DisplayFolder
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Entradas Vn v.1' =
+			
+			CALCULATE([Vn v.1],
+			dimUnidad[role]="IN"
+			)
+		formatString: 0.000
+		displayFolder: Entradas
+		lineageTag: 4dac32ae-7088-4fe5-b81e-78a4e5fc7dbd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Salidas Vn v.1' =
+			
+			CALCULATE([Vn v.1],
+			dimUnidad[role]="OUT")
+		formatString: 0.000
+		displayFolder: Salidas
+		lineageTag: c2ddff09-6ba9-46f7-bcbd-e82b24a252c3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Calderas en Vn' =
+			
+			CALCULATE([Vn v.1],
+			dimUnidad[role]="CALDERA")
+		formatString: #,0.000
+		displayFolder: Calderas
+		lineageTag: fb772827-fc71-4e26-8f2d-a5ad2e0214b1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Stock en Vn' =
+			
+			CALCULATE([Vn v.1],
+			dimUnidad[role]="STOCK")
+		formatString: " #,##0.00000 ""dam3"""
+		displayFolder: Stock
+		lineageTag: 6e25ecf4-d9fe-43d8-a4ef-bebd3e3a731a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Entradas GWh v.1' =
+			
+			CALCULATE([E v.1],
+			dimUnidad[role]="IN"
+			)
+		formatString: 0.000
+		displayFolder: Entradas
+		lineageTag: 21631845-6ae1-4824-bb96-261305710b37
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Salidas GWh v.2' =
+			
+			CALCULATE([E v.2],
+			dimUnidad[role]="OUT"
+			)
+		formatString: 0.000
+		displayFolder: Salidas
+		lineageTag: b043f954-337f-4356-ab0a-16db050b288a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Calderas en GWh' =
+			
+			CALCULATE([E v.1],
+			dimUnidad[role]="CALDERA"
+			)
+		formatString: 0.000
+		displayFolder: Calderas
+		lineageTag: fbd5a16b-cecf-40f0-9752-49561afb8d67
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Stock en GWh' =
+			
+			CALCULATE([E v.1],
+			dimUnidad[role]="STOCK"
+			)
+		displayFolder: Stock
+		lineageTag: 1f88194c-616d-4a72-8393-d0cd0baabcd1
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DDMs en GWh v.1' = [Entradas GWh v.1]-[Salidas GWh v.2]-[Calderas en GWh]+[Stock en GWh]
+		formatString: 0.000
+		displayFolder: DDMs
+		lineageTag: 70fe5c60-d93e-456d-a2c7-d2d329349922
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'DDMs en Vn.1' = [Entradas Vn v.1]-[Salidas Vn v.1]-[Calderas en Vn]+[Stock en Vn]
+		formatString: 0.000
+		displayFolder: DDMs
+		lineageTag: bedb7d0f-5bd4-42ed-b0e6-0c37b764a768
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'DDMs en Vn->GWh' = [DDMs en Vn.1]*0.01186
+		formatString: 0.000
+		displayFolder: DDMs
+		lineageTag: ef2defe2-d111-4f07-bf85-d55bc1431ac7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'PCSr de DDMs' = [DDMs en GWh v.1]*1000/[DDMs en Vn.1]
+		displayFolder: KPIs
+		lineageTag: 60ab4f02-a71d-40d5-97b9-457b148e219c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'E v.2' = SUM(HC_balances[deltaECalc])/1000000
+		isHidden
+		displayFolder: Variables
+		lineageTag: 644fa1db-0eba-4b6a-a597-ddb771142188
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vn v.2' = SUM(HC_balances[deltaVnCalc])/1000
+		isHidden
+		displayFolder: Variables
+		lineageTag: 73654d69-2878-4ec2-96b7-4968444b5cbb
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock corregido en GWh' =
+			
+			CALCULATE([E v.1]*0.9,
+			dimUnidad[role]="STOCK"
+			)
+		displayFolder: Stock
+		lineageTag: ecdea75f-e4b9-45e3-991f-68d263bf3fb0
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock corregido en Vn' =
+			
+			CALCULATE([Vn v.1]*0.9,
+			dimUnidad[role]="STOCK")
+		displayFolder: Stock
+		lineageTag: d23903d8-6762-4337-88ad-9908e4b3b3f4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Salidas GWh v.1' =
+			
+			CALCULATE([E v.1],
+			dimUnidad[role]="OUT"
+			)
+		displayFolder: Salidas
+		lineageTag: ec548619-30ca-4639-93fb-f290cd45f563
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Salidas Vn v.2' =
+			
+			CALCULATE([Vn v.2],
+			dimUnidad[role]="OUT")
+		displayFolder: Salidas
+		lineageTag: 7f677041-1fa3-42d4-bd82-e9ba456b07d9
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Entradas GWh v.2' =
+			
+			CALCULATE([E v.2],
+			dimUnidad[role]="IN"
+			)
+		displayFolder: Entradas
+		lineageTag: 0d1dd70f-9948-4dcb-b6e6-3795954cb154
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Entradas Vn v.2' =
+			
+			CALCULATE([Vn v.2],
+			dimUnidad[role]="IN"
+			)
+		displayFolder: Entradas
+		lineageTag: 63df9e24-a640-4236-84c1-1e87b6572d0c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DDMs en GWh v.2' = [Entradas GWh v.2]-[Salidas GWh v.2]-[Calderas en GWh]+[Stock corregido en GWh]
+		displayFolder: DDMs
+		lineageTag: 3b63f246-c71a-4c8f-8e78-bd38224d0ec4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DDMs en Vn.2' = [Entradas Vn v.2]-[Salidas Vn v.2]-[Calderas en Vn]+[Stock en Vn]
+		displayFolder: DDMs
+		lineageTag: 037c5d5a-06b3-4614-91ca-23fb828b22e1
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total DDMs GWh v.1' = sumx(Medidas,[DDMs en GWh v.1])
+		displayFolder: DDMs
+		lineageTag: ef281c92-cb8a-488d-ba18-e38646994847
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DDMs en % v.1' = ([Entradas GWh v.1]-[Salidas GWh v.2]-[Calderas en GWh]+[Stock en GWh])*100/[Entradas GWh v.1]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: DDMs
+		lineageTag: fa5b3e1a-75b5-4186-a2ad-63ed4d64b35f
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'PCSr de DDM v.2' = [DDMs en GWh v.2]*1000/[DDMs en Vn.2]
+		displayFolder: KPIs
+		lineageTag: a67592e3-a882-4c5d-8a51-1df885bd4d5b
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PCSr = DIVIDE([E v.1]*1000,[Vn],0)
+		displayFolder: KPIs
+		lineageTag: 8b9e2d8a-9b26-49f2-a080-4cd7d2152ee8
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PCSr v.2' = DIVIDE([E v.2]*1000,[Vn],0)
+		displayFolder: KPIs
+		lineageTag: 30244f7c-f1b7-44d7-9c0b-c2c511711594
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Vn = IF (AND([E v.1]*1000/[Vn v.1]>10,[E v.1]*1000/[Vn v.1]<12),[Vn v.1],[E v.1]*1000/11.8)
+		formatString: " #,##0.00000 ""dam3"""
+		displayFolder: Variables
+		lineageTag: 8e75f885-65ab-4910-9d89-0d2d1a0da3c5
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Columna_1
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 9abdf7ee-fdf0-4d10-97f7-cbc27405c965
+		sourceLineageTag: Columna_1
+		summarizeBy: none
+		sourceColumn: Columna_1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = entity
+		mode: directLake
+		source
+			entityName: Medidas
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

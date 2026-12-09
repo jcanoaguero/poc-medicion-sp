@@ -1,0 +1,117 @@
+table HC_balances
+	isHidden
+	lineageTag: 79a41fab-9aea-41bc-aa74-1fadf2699310
+	sourceLineageTag: [dbo].[HC_balances]
+
+	column diaGas
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 52471def-4125-45ec-83d2-9a07cd82bd53
+		sourceLineageTag: diaGas
+		summarizeBy: none
+		sourceColumn: diaGas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deltaE
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: d931e412-2e78-4b6c-b62b-14b0379692c6
+		sourceLineageTag: deltaE
+		summarizeBy: sum
+		sourceColumn: deltaE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaECalc
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: b069af94-28c3-4073-9f36-adb9918a489b
+		sourceLineageTag: deltaECalc
+		summarizeBy: sum
+		sourceColumn: deltaECalc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaVn
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: 00c3d8f1-459f-4ee3-8486-1f2ce7641f20
+		sourceLineageTag: deltaVn
+		summarizeBy: sum
+		sourceColumn: deltaVn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaVnCalc
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: 14827b4d-7398-4b50-a810-bc81bb3e84ce
+		sourceLineageTag: deltaVnCalc
+		summarizeBy: sum
+		sourceColumn: deltaVnCalc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8c2179c7-1c41-4cdc-b72b-b369019b969c
+		sourceLineageTag: unit_id
+		summarizeBy: none
+		sourceColumn: unit_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 173e5fb8-7676-4da5-b82b-4221e4330a92
+		sourceLineageTag: branch_id
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HC_balances = entity
+		mode: directLake
+		source
+			entityName: HC_balances
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

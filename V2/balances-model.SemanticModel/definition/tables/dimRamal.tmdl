@@ -1,0 +1,43 @@
+table dimRamal
+	lineageTag: dd3eacaf-c5de-461d-bc5d-875be947a5ac
+	sourceLineageTag: [dbo].[dimRamal]
+
+	column branch_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 731a29c1-dbf1-4d00-83e2-6a69c4866335
+		sourceLineageTag: branch_id
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f29c488e-d048-4e37-ad6f-548e8dabda7b
+		sourceLineageTag: branch_code
+		summarizeBy: none
+		sourceColumn: branch_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 68438bd4-1fa7-4d40-98b0-771a8d8a3166
+		sourceLineageTag: branch_name
+		summarizeBy: none
+		sourceColumn: branch_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimRamal = entity
+		mode: directLake
+		source
+			entityName: dimRamal
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

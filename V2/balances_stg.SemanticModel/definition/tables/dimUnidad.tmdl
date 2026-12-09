@@ -1,0 +1,54 @@
+table dimUnidad
+	lineageTag: b104fca4-3aca-4cbc-a60c-67b83b2bf3c2
+	sourceLineageTag: [dbo].[dimUnidad]
+
+	column unit_name
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 1438adf2-9819-4847-97b0-af786902b584
+		sourceLineageTag: unit_name
+		summarizeBy: none
+		sourceColumn: unit_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_code
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 346d7146-aa91-47d9-899b-ba9e2aa476bd
+		sourceLineageTag: unit_code
+		summarizeBy: none
+		sourceColumn: unit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 34ad9b27-6b8f-478d-a3d6-4cfc48f6e75d
+		sourceLineageTag: role
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 228431d6-ef76-433a-87f4-7bb70be8ec36
+		sourceLineageTag: unit_id
+		summarizeBy: sum
+		sourceColumn: unit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimUnidad-5e2c0f24-0915-482d-8585-3216c65b3bce = entity
+		mode: directLake
+		source
+			entityName: dimUnidad
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

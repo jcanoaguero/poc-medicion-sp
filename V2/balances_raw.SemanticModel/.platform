@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "balances_raw"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "88426d28-e29b-ba95-4ff1-8623e3f13992"
+  }
+}

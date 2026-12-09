@@ -1,0 +1,67 @@
+table dimUnidad
+	lineageTag: b06061a2-2bc5-47e8-9c2f-e35d264d7fc8
+	sourceLineageTag: [dbo].[dimUnidad]
+
+	column unit_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0be78677-a0ad-498b-a27c-d02321ef864e
+		sourceLineageTag: unit_name
+		summarizeBy: none
+		sourceColumn: unit_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fd30b2e4-dfa2-435d-a4dd-09e4dd84aeb9
+		sourceLineageTag: unit_code
+		summarizeBy: none
+		sourceColumn: unit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 15412fc8-dbb5-44c5-9b92-1434903b216e
+		sourceLineageTag: role
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f30293b5-2ad9-4c89-bfc0-bcac3c0e2b4f
+		sourceLineageTag: unit_id
+		summarizeBy: none
+		sourceColumn: unit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy rol-name
+		lineageTag: 50e36810-c300-4534-8b80-00faa854cfa5
+
+		level role
+			lineageTag: 00c7dd60-4df1-40ce-9a56-19bb4cb70a2e
+			column: role
+
+		level unit_name
+			lineageTag: 2c25a3e6-d193-40e5-b842-4d24b1175468
+			column: unit_name
+
+		changedProperty = Name
+
+	partition dimUnidad = entity
+		mode: directLake
+		source
+			entityName: dimUnidad
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

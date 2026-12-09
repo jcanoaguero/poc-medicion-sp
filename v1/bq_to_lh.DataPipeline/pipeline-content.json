@@ -1,0 +1,255 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "GoogleBigQuerySource",
+            "datasetSettings": {
+              "type": "GoogleBigQueryObject",
+              "typeProperties": {
+                "table": "deliveryBalancesBranchDailyNeptuno",
+                "dataset": "balances_neptuno"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "0c4fc419-5f1d-43e9-b486-fb2119c8263e"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "OverwriteSchema",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "table": "balances"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "balances",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "4bf56bc2-445d-abad-4f34-144f5bc7f663",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "diaGas",
+                  "type": "DateTime"
+                },
+                "sink": {
+                  "name": "diaGas",
+                  "physicalType": "timestamp"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_id",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_id",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_name",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_name",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_code",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "mu_id",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "mu_id",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "mu_name",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "mu_name",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "mu_code",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "mu_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "mu_type",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "mu_type",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CP",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "CP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "unitType",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "unitType",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "role",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "role",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "source",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "source",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaVn",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaVn",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaE",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaE",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaVnCalc",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaVnCalc",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaECalc",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaECalc",
+                  "physicalType": "double"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "bq_to_lh",
+        "dependsOn": []
+      },
+      {
+        "type": "RefreshDataflow",
+        "typeProperties": {
+          "dataflowId": "ae2ec29e-803a-44c9-80ad-1d831adda6bc",
+          "workspaceId": "254ab0f9-aaaa-4621-a02b-93ba03ab9581",
+          "notifyOption": "NoNotification"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DFLOW-Preproceso",
+        "dependsOn": [
+          {
+            "activity": "bq_to_lh",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

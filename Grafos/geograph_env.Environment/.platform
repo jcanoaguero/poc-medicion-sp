@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Environment",
+    "displayName": "geograph_env",
+    "description": "Entorno para procesamiento de datos geoespaciales y algoritmos de grafos\n"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0b565167-6b56-a370-42fa-0f9e3f2448e6"
+  }
+}

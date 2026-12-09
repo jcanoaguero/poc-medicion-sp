@@ -1,0 +1,115 @@
+{
+  "config": "{\"version\":\"5.51\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU02\",\"version\":\"5.53\",\"type\":2},\"customTheme\":{\"name\":\"Enagas_PowerBI2743640598896555.json\",\"version\":\"5.53\",\"type\":1}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}],\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU02",
+            "path": "BaseThemes/CY24SU02.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    },
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "Enagas_PowerBI2743640598896555.json",
+            "path": "Enagas_PowerBI2743640598896555.json",
+            "type": 100
+          },
+          {
+            "name": "logo_enagas_rgb_positivo_rgb_(7742366948305084.png",
+            "path": "logo_enagas_rgb_positivo_rgb_(7742366948305084.png",
+            "type": 100
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{\"objects\":{\"outspacePane\":[{\"properties\":{\"width\":{\"expr\":{\"Literal\":{\"Value\":\"316L\"}}}}}]}}",
+      "displayName": "Página 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"1045bde7e070c272e428\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1026.7980295566504,\"y\":0,\"z\":2000,\"width\":239.4088669950739,\"height\":109.95073891625616,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dimUnidad.role\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dimUnidad\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"role\"},\"Name\":\"dimUnidad.role\",\"NativeReferenceName\":\"Tipo\"}]},\"columnProperties\":{\"dimUnidad.role\":{\"displayName\":\"Tipo\"}},\"queryOptions\":{\"keepProjectionOrder\":true},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dimUnidad\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"role\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'STOCK'\"}}]]}}}]}}}}],\"selection\":[{\"properties\":{\"selectAllCheckboxEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 109.95,
+          "width": 239.41,
+          "x": 1026.80,
+          "y": 0.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"4297b81e851a9280deb6\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":7000,\"width\":109.95073891625616,\"height\":109.95073891625616,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"logo_enagas_rgb_positivo_rgb_(7742366948305084.png\"}}}}}]}},\"howCreated\":\"InsertVisualButton\"}",
+          "filters": "[]",
+          "height": 109.95,
+          "width": 109.95,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"4c6d7a06925843106b4e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":109.95073891625616,\"z\":5000,\"width\":1266.2068965517242,\"height\":315.6650246305419,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"scatterChart\",\"projections\":{\"X\":[{\"queryRef\":\"Medidas.PCSr\",\"active\":true}],\"Y\":[{\"queryRef\":\"Medidas.Vn\"}],\"Category\":[{\"queryRef\":\"Calendario.Fecha\",\"active\":true},{\"queryRef\":\"dimUnidad.unit_name\"}],\"Series\":[{\"queryRef\":\"dimUnidad.role\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Medidas\",\"Type\":0},{\"Name\":\"c\",\"Entity\":\"Calendario\",\"Type\":0},{\"Name\":\"d\",\"Entity\":\"dimUnidad\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"PCSr\"},\"Name\":\"Medidas.PCSr\",\"NativeReferenceName\":\"PCSr\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Vn\"},\"Name\":\"Medidas.Vn\",\"NativeReferenceName\":\"Vn\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Fecha\"},\"Name\":\"Calendario.Fecha\",\"NativeReferenceName\":\"Fecha\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"unit_name\"},\"Name\":\"dimUnidad.unit_name\",\"NativeReferenceName\":\"unit_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"role\"},\"Name\":\"dimUnidad.role\",\"NativeReferenceName\":\"Recuento de role\"}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"xAxisReferenceLine\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"displayName\":{\"expr\":{\"Literal\":{\"Value\":\"'Línea constante del eje X 1'\"}}},\"value\":{\"expr\":{\"Literal\":{\"Value\":\"11.8D\"}}},\"lineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":8,\"Percent\":0}}}}},\"style\":{\"expr\":{\"Literal\":{\"Value\":\"'dotted'\"}}}},\"selector\":{\"id\":\"1\"}}],\"categoryAxis\":[{\"properties\":{\"treatNullsAsZero\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"zoom\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"categoryMin\":{\"expr\":{\"Literal\":{\"Value\":\"-3.9539646515083504D\"}}},\"categoryMax\":{\"expr\":{\"Literal\":{\"Value\":\"31.76982423944861D\"}}},\"valueMin\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"valueSize\":{\"expr\":{\"Literal\":{\"Value\":\"295.3855512925673D\"}}}}}],\"plotAreaShading\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"displayName\":{\"expr\":{\"Literal\":{\"Value\":\"'Sombreado de simetría 1'\"}}},\"upperShadingColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":6,\"Percent\":0.6}}}}},\"lowerShadingColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":3,\"Percent\":0.6}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'PCS resultante'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 315.67,
+          "width": 1266.21,
+          "x": 0.00,
+          "y": 109.95,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"8182829e6dcde01b1186\",\"layouts\":[{\"id\":0,\"position\":{\"x\":714.6798029556651,\"y\":0,\"z\":3000,\"width\":312.1182266009852,\"height\":109.95073891625616,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dimRamal.branch_code\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dimRamal\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"branch_code\"},\"Name\":\"dimRamal.branch_code\",\"NativeReferenceName\":\"Ramal\"}]},\"columnProperties\":{\"dimRamal.branch_code\":{\"displayName\":\"Ramal\"}},\"queryOptions\":{\"keepProjectionOrder\":true},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dimRamal\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"branch_code\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'ALMODOVAR-PUERTOLLANO'\"}}]]}}}]}}}}],\"selection\":[{\"properties\":{\"selectAllCheckboxEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 109.95,
+          "width": 312.12,
+          "x": 714.68,
+          "y": 0.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"886c2733d19a39ecdb0e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":109.95073891625616,\"y\":0,\"z\":1000,\"width\":604.7290640394089,\"height\":109.95073891625616,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Calendario.Fecha\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Calendario\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Fecha\"},\"Name\":\"Calendario.Fecha\",\"NativeReferenceName\":\"Fecha\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Fecha\"}}}]},\"queryOptions\":{\"keepProjectionOrder\":true},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Relative'\"}}},\"relativeRange\":{\"expr\":{\"Literal\":{\"Value\":\"'Last'\"}}},\"relativeDuration\":{\"expr\":{\"Literal\":{\"Value\":\"3D\"}}},\"relativePeriod\":{\"expr\":{\"Literal\":{\"Value\":\"'Years'\"}}}}}],\"general\":[{\"properties\":{\"orientation\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Calendario\",\"Type\":0}],\"Where\":[{\"Condition\":{\"Between\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Fecha\"}},\"LowerBound\":{\"DateSpan\":{\"Expression\":{\"DateAdd\":{\"Expression\":{\"DateAdd\":{\"Expression\":{\"Now\":{}},\"Amount\":1,\"TimeUnit\":0}},\"Amount\":-3,\"TimeUnit\":3}},\"TimeUnit\":0}},\"UpperBound\":{\"DateSpan\":{\"Expression\":{\"Now\":{}},\"TimeUnit\":0}}}}}]}}}}],\"dateRange\":[{\"properties\":{\"includeToday\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 109.95,
+          "width": 604.73,
+          "x": 109.95,
+          "y": 0.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"ddcce5bf2e8de332c771\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":425.615763546798,\"z\":0,\"width\":1266.2068965517242,\"height\":294.384236453202,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Calendario.Fecha\"},{\"queryRef\":\"dimRamal.branch_code\"},{\"queryRef\":\"dimUnidad.role\"},{\"queryRef\":\"dimUnidad.unit_name\"},{\"queryRef\":\"Medidas.Vn\"},{\"queryRef\":\"Medidas.Vn v.1\"},{\"queryRef\":\"Medidas.E v.1\"},{\"queryRef\":\"Medidas.PCSr\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Calendario\",\"Type\":0},{\"Name\":\"d\",\"Entity\":\"dimRamal\",\"Type\":0},{\"Name\":\"d1\",\"Entity\":\"dimUnidad\",\"Type\":0},{\"Name\":\"m\",\"Entity\":\"Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Fecha\"},\"Name\":\"Calendario.Fecha\",\"NativeReferenceName\":\"Fecha\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"branch_code\"},\"Name\":\"dimRamal.branch_code\",\"NativeReferenceName\":\"Ramal\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d1\"}},\"Property\":\"role\"},\"Name\":\"dimUnidad.role\",\"NativeReferenceName\":\"Tipo\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"E v.1\"},\"Name\":\"Medidas.E v.1\",\"NativeReferenceName\":\"E v.1\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d1\"}},\"Property\":\"unit_name\"},\"Name\":\"dimUnidad.unit_name\",\"NativeReferenceName\":\"Nombre\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"PCSr\"},\"Name\":\"Medidas.PCSr\",\"NativeReferenceName\":\"PCSr\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Vn\"},\"Name\":\"Medidas.Vn\",\"NativeReferenceName\":\"Vn\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Vn v.1\"},\"Name\":\"Medidas.Vn v.1\",\"NativeReferenceName\":\"Vn v.1\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"branch_code\"}}}]},\"columnProperties\":{\"dimRamal.branch_code\":{\"displayName\":\"Ramal\"},\"dimUnidad.role\":{\"displayName\":\"Tipo\"},\"dimUnidad.unit_name\":{\"displayName\":\"Nombre\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"values\":[{\"properties\":{},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":1}}],\"metadata\":\"Medidas.PCSr\"}},{\"properties\":{\"fontColorPrimary\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":0}}}}},\"fontColorSecondary\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":0}}}}}}}],\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"269.16256105648426D\"}}}},\"selector\":{\"metadata\":\"dimRamal.branch_code\"}}],\"grid\":[{\"properties\":{\"gridHorizontalColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":8,\"Percent\":0}}}}}}}],\"columnHeaders\":[{\"properties\":{\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":8,\"Percent\":0}}}}},\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 294.38,
+          "width": 1266.21,
+          "x": 0.00,
+          "y": 425.62,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"eb02956ebd79020555ce\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":100,\"height\":40,\"z\":4000,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'back'\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'Back'\"}}}}}]}},\"howCreated\":\"InsertVisualButton\"}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 100.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 4000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ],
+  "theme": "Enagas_PowerBI2743640598896555.json"
+}

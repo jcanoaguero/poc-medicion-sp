@@ -1,0 +1,144 @@
+table Calendario
+	lineageTag: 0a3aa320-3f15-4bb5-a2e2-f35f40228631
+	sourceLineageTag: [dbo].[Calendario]
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 5d2de6fd-5277-4528-b428-f43df66246ab
+		sourceLineageTag: Fecha
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0033b2ee-9f18-4572-b240-a3aafb28c6bb
+		sourceLineageTag: Año
+		summarizeBy: none
+		sourceColumn: Año
+
+		annotation SummarizationSetBy = Automatic
+
+	column Días_en_el_Mes
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 72666073-a074-4d9b-b212-5db0f750dcb0
+		sourceLineageTag: Días_en_el_Mes
+		summarizeBy: none
+		sourceColumn: Días_en_el_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dí­a
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 539637ae-a0da-4db2-ac60-4c68723e2172
+		sourceLineageTag: Dí­a
+		summarizeBy: none
+		sourceColumn: Dí­a
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a8759c05-e635-4894-92c6-b43f5cadeb49
+		sourceLineageTag: Semana
+		summarizeBy: none
+		sourceColumn: Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dí­as_de_la_Semana
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d6c837d4-806e-454e-8688-50d345a3d19e
+		sourceLineageTag: Dí­as_de_la_Semana
+		summarizeBy: none
+		sourceColumn: Dí­as_de_la_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b3e269b5-ff52-4f44-9bd7-1214cf7a6325
+		sourceLineageTag: Mes
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semanas
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e6350db4-4385-422b-ba04-dd8cfbe6d3d8
+		sourceLineageTag: Semanas
+		summarizeBy: none
+		sourceColumn: Semanas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inicio_de_Semana
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 67c9e9d2-9d55-4661-9bc3-1c16ed756ac1
+		sourceLineageTag: Inicio_de_Semana
+		summarizeBy: none
+		sourceColumn: Inicio_de_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fin_de_Semana
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 6dc46276-d3a7-46ce-9e3a-9d18f767f0a6
+		sourceLineageTag: Fin_de_Semana
+		summarizeBy: none
+		sourceColumn: Fin_de_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 525c9652-060d-41bb-8858-304a7f8a3555
+		sourceLineageTag: MesNumero
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAño
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 951ae2f1-5641-4e75-b5ee-f30053a275ed
+		sourceLineageTag: MesAño
+		summarizeBy: none
+		sourceColumn: MesAño
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = entity
+		mode: directLake
+		source
+			entityName: Calendario
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

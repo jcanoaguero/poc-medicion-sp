@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "balances_rch"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4c37cab4-381e-b7af-4472-9a27f773fddc"
+  }
+}

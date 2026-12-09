@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "IaGen"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d51ced1c-c57a-a543-44ee-d3159c044003"
+  }
+}

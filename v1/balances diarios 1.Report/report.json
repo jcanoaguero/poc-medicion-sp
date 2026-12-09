@@ -1,0 +1,42 @@
+{
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.56\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Página 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "92115c79384a6b811b09",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"d64fcd478721d6e13000\",\"layouts\":[{\"id\":0,\"position\":{\"x\":15.02065469449388,\"y\":0,\"z\":0,\"width\":1172.494634093728,\"height\":720.1078574125007,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"balances_diarios.branch_code\"},{\"queryRef\":\"balances_diarios.branch_id\"},{\"queryRef\":\"balances_diarios.branch_name\"},{\"queryRef\":\"balances_diarios.role\"},{\"queryRef\":\"balances_diarios.mu_type\"},{\"queryRef\":\"balances_diarios.unitType\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"b\",\"Entity\":\"balances_diarios\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"branch_code\"},\"Name\":\"balances_diarios.branch_code\",\"NativeReferenceName\":\"branch_code\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"branch_id\"},\"Name\":\"balances_diarios.branch_id\",\"NativeReferenceName\":\"branch_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"branch_name\"},\"Name\":\"balances_diarios.branch_name\",\"NativeReferenceName\":\"branch_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"role\"},\"Name\":\"balances_diarios.role\",\"NativeReferenceName\":\"role\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"mu_type\"},\"Name\":\"balances_diarios.mu_type\",\"NativeReferenceName\":\"mu_type\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"unitType\"},\"Name\":\"balances_diarios.unitType\",\"NativeReferenceName\":\"unitType\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 720.11,
+          "width": 1172.49,
+          "x": 15.02,
+          "y": 0.00,
+          "z": 0.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

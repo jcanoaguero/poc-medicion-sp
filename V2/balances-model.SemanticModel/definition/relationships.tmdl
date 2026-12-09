@@ -1,0 +1,12 @@
+relationship 4bd5025b-f9f0-9aa0-80c2-9a4d28dde0a9
+	fromColumn: HC_balances.diaGas
+	toColumn: Calendario.Fecha
+
+relationship d7390476-a7d4-6a4b-6595-1d16d40fbe3c
+	fromColumn: HC_balances.branch_id
+	toColumn: dimRamal.branch_id
+
+relationship 71724fe0-659a-e5b9-1fa9-cf11f5481e8f
+	fromColumn: HC_balances.unit_id
+	toColumn: dimUnidad.unit_id
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ms_balances_diarios"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "16b2caa5-4ad2-9615-4714-797a0ed4ac4c"
+  }
+}

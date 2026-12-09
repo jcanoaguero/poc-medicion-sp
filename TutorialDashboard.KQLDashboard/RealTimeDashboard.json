@@ -1,0 +1,129 @@
+{
+  "schema_version": 66,
+  "tiles": [
+    {
+      "id": "7927a25c-82bf-4d0d-b38b-9289b79dde76",
+      "title": "Graph1",
+      "visualType": "column",
+      "pageId": "f2b7fafa-b6fd-4ce3-9d80-2f0e002529c3",
+      "layout": {
+        "width": 9,
+        "height": 7,
+        "x": 0,
+        "y": 0
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "e2f14363-3f5e-44a3-ba73-f58fa353dde7"
+      },
+      "visualOptions": {
+        "xColumn": "BikepointID",
+        "multipleYAxes": {
+          "additional": [],
+          "showMultiplePanels": false,
+          "base": {
+            "horizontalLines": [],
+            "yAxisScale": "linear",
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "columns": [],
+            "label": "",
+            "id": "-1"
+          }
+        },
+        "yColumns": [
+          "No_Bikes"
+        ],
+        "seriesColumns": null,
+        "anomalyColumns": null,
+        "map__longitudeColumn": "BikepointID",
+        "map__latitudeColumn": "No_Bikes",
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "d88e53f3-7cec-4717-b2d7-951d2ac1a880",
+      "title": "Graph2",
+      "visualType": "map",
+      "pageId": "f2b7fafa-b6fd-4ce3-9d80-2f0e002529c3",
+      "layout": {
+        "width": 9,
+        "height": 7,
+        "x": 9,
+        "y": 0
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "15854aed-2b7a-470f-887b-6f6e141aa79c"
+      },
+      "visualOptions": {
+        "map__latitudeColumn": null,
+        "map__longitudeColumn": null,
+        "map__labelColumn": null,
+        "map__sizeColumn": null,
+        "map__sizeDisabled": true,
+        "map__geoType": "numeric",
+        "map__geoPointColumn": null
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "0ae4edf3-1f58-4698-b13a-685058232c42",
+      "displayName": "Intervalo de tiempo",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "c772ff0a-26f6-4dfc-8091-6b517a9f915f",
+      "kind": "kusto-trident",
+      "scopeId": "kusto-trident",
+      "clusterUri": "",
+      "database": "f7078ef5-e778-b1c3-497e-600d1f3b2f5f",
+      "name": "Tutorial",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Página 1",
+      "id": "f2b7fafa-b6fd-4ce3-9d80-2f0e002529c3"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c772ff0a-26f6-4dfc-8091-6b517a9f915f"
+      },
+      "text": "AggregatedData\n| sort by BikepointID\n| render columnchart with (ycolumns=No_Bikes,xcolumn=BikepointID)",
+      "id": "e2f14363-3f5e-44a3-ba73-f58fa353dde7",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "c772ff0a-26f6-4dfc-8091-6b517a9f915f"
+      },
+      "text": "RawData\n| where Timestamp > ago(1h)",
+      "id": "15854aed-2b7a-470f-887b-6f6e141aa79c",
+      "usedVariables": []
+    }
+  ]
+}

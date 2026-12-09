@@ -1,0 +1,182 @@
+table balances
+	lineageTag: 36f36d7a-13f2-47e2-92a4-de1c32ea6b6f
+	sourceLineageTag: [dbo].[balances]
+
+	column diaGas
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0f568efb-5603-43db-bcc3-6f7abb94888c
+		sourceLineageTag: diaGas
+		summarizeBy: none
+		sourceColumn: diaGas
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 87511c67-1f45-4e04-b59f-604139de3205
+		sourceLineageTag: branch_id
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_name
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 7b488943-6b57-44e2-8726-deab8a89c7f3
+		sourceLineageTag: branch_name
+		summarizeBy: none
+		sourceColumn: branch_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_code
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 6e73ab34-ccf5-4c2b-9b7b-653b380080ee
+		sourceLineageTag: branch_code
+		summarizeBy: none
+		sourceColumn: branch_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column mu_id
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: e00b73aa-e5c8-4fb9-9879-95e1a3e870c9
+		sourceLineageTag: mu_id
+		summarizeBy: none
+		sourceColumn: mu_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mu_name
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 74d71e74-baa7-4542-8975-5a291fb71a87
+		sourceLineageTag: mu_name
+		summarizeBy: none
+		sourceColumn: mu_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column mu_code
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 9cf32403-5fb8-45a9-baa9-e9424853c2c6
+		sourceLineageTag: mu_code
+		summarizeBy: none
+		sourceColumn: mu_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column mu_type
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: e162503c-a37a-4224-b71f-0a6cefd2575b
+		sourceLineageTag: mu_type
+		summarizeBy: none
+		sourceColumn: mu_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column CP
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 263149bd-ec02-47c7-a4f7-2b8e0f88c75b
+		sourceLineageTag: CP
+		summarizeBy: none
+		sourceColumn: CP
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitType
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: f5b28ebf-287d-4783-bb6a-f0279c9b18e8
+		sourceLineageTag: unitType
+		summarizeBy: none
+		sourceColumn: unitType
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: d957a883-a44c-4778-ae54-a114254ea398
+		sourceLineageTag: role
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: dfef6350-bae3-4e65-b3e1-cda5003b8241
+		sourceLineageTag: source
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column deltaVn
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 559761bb-8146-4e18-bdf4-0715cfc701e8
+		sourceLineageTag: deltaVn
+		summarizeBy: sum
+		sourceColumn: deltaVn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaE
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 67666926-a6e5-4294-8c07-21ff372033a5
+		sourceLineageTag: deltaE
+		summarizeBy: sum
+		sourceColumn: deltaE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaVnCalc
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 216f1294-2614-4beb-b7d7-0acb027e4e9b
+		sourceLineageTag: deltaVnCalc
+		summarizeBy: sum
+		sourceColumn: deltaVnCalc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaECalc
+		dataType: double
+		sourceProviderType: float
+		lineageTag: df48f87c-cacd-4aac-ba59-55125ed7fd52
+		sourceLineageTag: deltaECalc
+		summarizeBy: sum
+		sourceColumn: deltaECalc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition balances-5b5d31f2-a443-45d6-9ac5-e909770d28b5 = entity
+		mode: directLake
+		source
+			entityName: balances
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

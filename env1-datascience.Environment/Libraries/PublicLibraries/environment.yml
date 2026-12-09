@@ -1,0 +1,6 @@
+dependencies:
+  - pip:
+      - pandas_gbq==0.29.1
+      - netwulf==0.1.5
+      - shapely==2.1.1
+      - geopandas==1.1.0

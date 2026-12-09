@@ -1,0 +1,324 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "GoogleBigQuerySource",
+            "query": "SELECT\n  CASE \n      WHEN unitType = 'caldera' THEN 'CALDERA'\n      ELSE role\n  END AS role,\nGENERATE_UUID() AS PK,\ndiaGas,\nbranch_id,\nbranch_code,\nbranch_name,\nmu_type,\nmu_name AS unit_name,\nmu_code AS unit_code,\nCP,\nsource,\nCOALESCE(UPPER(unitType),\"MICROTRAMO\") AS unit_type,\n  CASE \n    WHEN deltaE IS NOT NULL\n    THEN deltaE\n    ELSE deltaECalc\n  END AS deltaE,\ndeltaECalc,\n  CASE \n    WHEN deltaVn IS NOT NULL\n    THEN deltaVn\n    ELSE deltaVnCalc\n  END AS deltaVn,\ndeltaVnCalc\nFROM\n  `prj-sa-cegad-sandbox-atenea.balances_neptuno.deliveryBalancesBranchDailyNeptuno`\nWHERE\n  diaGas >= \"2019-01-01\" \n    AND branch_id !=\"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\"",
+            "datasetSettings": {
+              "type": "GoogleBigQueryObject",
+              "schema": [],
+              "externalReferences": {
+                "connection": "4d9a32b1-3eec-45c3-8abb-1a04f1321e95"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "OverwriteSchema",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "table": "balances_diarios"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "balances_raw",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "1029426b-00f9-b26c-4744-180b5d4ee3fc",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "PK",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "PK",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "diaGas",
+                  "type": "DateTime"
+                },
+                "sink": {
+                  "name": "diaGas",
+                  "physicalType": "timestamp"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_id",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_id",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_code",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "branch_name",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "branch_name",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "mu_type",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "mu_type",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "unit_name",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "unit_name",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "unit_code",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "unit_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CP",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "CP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "role",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "role",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "source",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "source",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "unit_type",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "unit_type",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaE",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaE",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaECalc",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaECalc",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaVn",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaVn",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "deltaVnCalc",
+                  "type": "Double"
+                },
+                "sink": {
+                  "name": "deltaVnCalc",
+                  "physicalType": "double"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "bq_to_raw",
+        "dependsOn": []
+      },
+      {
+        "type": "RefreshDataflow",
+        "typeProperties": {
+          "dataflowId": "14802081-7b6e-4b3d-a41e-0d9d4681a083",
+          "workspaceId": "254ab0f9-aaaa-4621-a02b-93ba03ab9581",
+          "notifyOption": "NoNotification"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "data_quality",
+        "description": "Filtra las UMs no asignadas a ningún ramal y completa el campo umType",
+        "dependsOn": [
+          {
+            "activity": "bq_to_raw",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "RefreshDataflow",
+        "typeProperties": {
+          "dataflowId": "f24ee51a-b7b3-4045-8f74-09632124adec",
+          "workspaceId": "254ab0f9-aaaa-4621-a02b-93ba03ab9581",
+          "notifyOption": "NoNotification"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "modelado",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "data_quality",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "GoogleBigQuerySource",
+            "query": "SELECT\nGENERATE_UUID() AS PK,\ndiaGas,\nbranch_id,\nbranch_code,\nbranch_name,\nmu_type,\nmu_name AS unit_name,\nmu_code AS unit_code,\nCP,\nrole,\nsource,\nCOALESCE(UPPER(unitType),\"MICROTRAMO\") AS unit_type,\ndeltaE,\ndeltaECalc,\ndeltaVn,\ndeltaVnCalc\nFROM\n  `prj-sa-cegad-sandbox-atenea.balances_neptuno.deliveryBalancesBranchDailyNeptuno`\nWHERE\n  diaGas >= \"2019-01-01\" \n    AND branch_id !=\"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\""
+          },
+          "datasetSettings": {
+            "type": "GoogleBigQueryObject",
+            "schema": [],
+            "externalReferences": {
+              "connection": "4d9a32b1-3eec-45c3-8abb-1a04f1321e95"
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "select_from_bq",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "13cb160a-8f40-81a7-4769-1a36ab3165c0",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook1",
+        "dependsOn": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "balances-base"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "272096bd-cbb6-902c-48e8-332ebfabdcf9"
+  }
+}

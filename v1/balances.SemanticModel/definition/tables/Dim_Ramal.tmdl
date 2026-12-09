@@ -1,0 +1,54 @@
+table Dim_Ramal
+	lineageTag: 2527b6f0-9999-4615-a0da-40f5473cb5e6
+	sourceLineageTag: [dbo].[Dim_Ramal]
+
+	column branch_id
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: c81d0a13-8d25-48b4-80b6-7bfb8c8c245e
+		sourceLineageTag: branch_id
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_name
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 19cf45d5-4158-41bf-8851-cf71b17c9552
+		sourceLineageTag: branch_name
+		summarizeBy: none
+		sourceColumn: branch_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_code
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 1456af95-58c8-4529-98e5-7b4061ce52bd
+		sourceLineageTag: branch_code
+		summarizeBy: none
+		sourceColumn: branch_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_branch
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7c326e04-a451-4350-8b90-b747672b9c95
+		sourceLineageTag: ID_branch
+		summarizeBy: sum
+		sourceColumn: ID_branch
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Ramal-2c033436-4ef2-40db-8ace-ac7795482a83 = entity
+		mode: directLake
+		source
+			entityName: Dim_Ramal
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

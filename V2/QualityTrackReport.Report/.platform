@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "QualityTrackReport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3980bbb2-b7bd-9707-4a57-ea58cf5b5396"
+  }
+}

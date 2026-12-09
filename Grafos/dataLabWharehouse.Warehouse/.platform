@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "dataLabWharehouse",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "808993e3-80f2-860b-4514-5126daa7cb5e"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Enagas PowerBI",
+  "dataColors": [
+    "#007AAE",
+    "#798F00",
+    "#63666A",
+    "#FFB81C",
+    "#00B5E2",
+    "#45474A",
+    "#00648F",
+    "#627300"
+  ],
+  "bad": "#BBBBBB",
+  "good": "#B9C47C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#7CB9D3"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "label": {
+      "color": "#007AAE",
+      "fontFace": "Verdana"
+    },
+    "title": {
+      "fontFace": "Verdana"
+    }
+  }
+}

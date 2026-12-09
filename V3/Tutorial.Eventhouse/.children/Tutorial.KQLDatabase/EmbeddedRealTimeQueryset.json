@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "67d6560a-25cc-47cb-a3fa-e835c25dd28f",
+        "clusterUri": "https://trd-bc21ncept0nq2xy1t2.z0.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "1f3b2f5f-600d-497e-b1c3-e778f7078ef5",
+        "databaseItemName": "Tutorial"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "dcf973a5-3fa6-4e4b-9221-b08680f87536",
+        "content": "\nTransformedData\n| where ingestion_time() > ago(30d)\n| project Street, Neighbourhood, toreal(Latitude), toreal(Longitude), No_Bikes, No_Empty_Docks\n| summarize sum(No_Bikes), sum(No_Empty_Docks) by Street, Neighbourhood, Latitude, Longitude",
+        "title": "Tab",
+        "dataSourceId": "67d6560a-25cc-47cb-a3fa-e835c25dd28f"
+      }
+    ]
+  }
+}

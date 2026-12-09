@@ -1,0 +1,93 @@
+table HC_balances
+	lineageTag: c6957bb4-f285-4800-a92c-517392b96a9e
+	sourceLineageTag: [dbo].[HC_balances]
+
+	column diaGas
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9c3c95a5-06a1-45e4-9297-e719c7ab6b93
+		sourceLineageTag: diaGas
+		summarizeBy: none
+		sourceColumn: diaGas
+
+		annotation SummarizationSetBy = Automatic
+
+	column deltaE
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 22095a1e-a2e2-4ac6-9454-c8818824f630
+		sourceLineageTag: deltaE
+		summarizeBy: sum
+		sourceColumn: deltaE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaECalc
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 52e79671-ca57-4a46-89ed-fae5f454c4b0
+		sourceLineageTag: deltaECalc
+		summarizeBy: sum
+		sourceColumn: deltaECalc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaVn
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 6381d853-ac2a-44a4-ba35-3dadc3b470ec
+		sourceLineageTag: deltaVn
+		summarizeBy: sum
+		sourceColumn: deltaVn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deltaVnCalc
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3a33af5d-1a25-45e3-8ed7-c22644efb5f2
+		sourceLineageTag: deltaVnCalc
+		summarizeBy: sum
+		sourceColumn: deltaVnCalc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1f0226eb-0c7e-493c-b5b2-1646e70c435b
+		sourceLineageTag: unit_id
+		summarizeBy: sum
+		sourceColumn: unit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 71d4f347-69ec-465e-8743-e3f2acf740e2
+		sourceLineageTag: branch_id
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HC_balances-11b7444c-a9fe-4373-8f58-130913681f34 = entity
+		mode: directLake
+		source
+			entityName: HC_balances
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

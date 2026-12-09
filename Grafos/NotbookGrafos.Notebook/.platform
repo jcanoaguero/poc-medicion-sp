@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NotbookGrafos",
+    "description": "Entorno para procesamiento de datos geoespaciales y algoritmos sobre grafos\n"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ab2b3767-0ba0-91d5-4025-694129b373f4"
+  }
+}

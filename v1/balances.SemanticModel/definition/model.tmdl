@@ -1,0 +1,24 @@
+model 2f728b8c-66a2-4ea1-ada4-71e1ee421112
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["balances_ramales","exec_requests_history","long_running_queries","frequently_run_queries","exec_sessions_history","iotdevicedata","balances__prepro1","Calendario","Dim_Ramal","balances_2019","balances","balances_diarios"]
+
+annotation SourceLineageTagType = DatabaseFullyQualifiedName
+
+ref table balances
+ref table Calendario
+ref table Dim_Ramal
+ref table balances_ramales
+ref table iotdevicedata
+ref table balances__prepro1
+ref table balances_2019
+ref table balances_diarios
+
